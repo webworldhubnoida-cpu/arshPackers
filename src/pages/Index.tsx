@@ -31,10 +31,11 @@ const Index = () => (
     <TopHeader />
     <Navbar />
     <HeroSection />
+    <StatsSection />
+    <WhoWeAre />
     <AboutSection />
     <TeamSection />
     <ServicesSection />
-    <WhyChooseUs />
 
     <AlternatingSection
       title="Professional Packing Services in Anuppur"
