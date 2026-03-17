@@ -105,6 +105,19 @@
   }
 }
 
+@keyframes scroll-team {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-team {
+  animation: scroll-team 30s linear infinite;
+}
+
 html {
   scroll-behavior: smooth;
 }

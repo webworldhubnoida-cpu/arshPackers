@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X, Truck } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Service Areas", href: "#areas" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Service Areas", href: "/service-areas" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
@@ -16,23 +17,23 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 bg-card/95 backdrop-blur-md shadow-md">
       <div className="container mx-auto flex items-center justify-between py-3 px-4">
-        <a href="#home" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <Truck className="text-secondary" size={32} />
           <span className="font-display font-extrabold text-xl text-primary">
             Arsh Packers<span className="text-secondary"> & Movers</span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-6">
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
+              to={l.href}
               className="text-sm font-medium text-foreground hover:text-secondary transition-colors"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href="tel:+919424364906"
@@ -56,14 +57,14 @@ const Navbar = () => {
       {open && (
         <div className="md:hidden bg-card border-t border-border px-4 pb-4">
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
+              to={l.href}
               onClick={() => setOpen(false)}
               className="block py-2 text-foreground hover:text-secondary transition-colors"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href="tel:+919424364906"
