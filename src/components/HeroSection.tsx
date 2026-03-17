@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import heroImg from "@/assets/hero-truck.jpg";
+import packingImg from "@/assets/packing-service.jpg";
+import transportImg from "@/assets/transport-service.jpg";
+import householdImg from "@/assets/household-shifting.jpg";
+import officeImg from "@/assets/office-relocation.jpg";
+
+const heroImages = [heroImg, packingImg, transportImg, householdImg, officeImg];
 
 const cities = ["Kotma", "Anuppur", "Bijuri", "Shahdol", "Bilaspur"];
 
@@ -8,6 +14,14 @@ const HeroSection = () => {
   const [cityIndex, setCityIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+  const [imgIndex, setImgIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setImgIndex((prev) => (prev + 1) % heroImages.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const city = cities[cityIndex];
@@ -33,12 +47,19 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-      <img
-        src={heroImg}
-        alt="Arsh Packers and Movers truck on highway"
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-      />
+      <AnimatePresence mode="popLayout">
+        <motion.img
+          key={imgIndex}
+          src={heroImages[imgIndex]}
+          alt="Arsh Packers and Movers service"
+          className="absolute inset-0 w-full h-full object-cover"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.8 }}
+          loading="eager"
+        />
+      </AnimatePresence>
       <div className="absolute inset-0 overlay-dark" />
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
