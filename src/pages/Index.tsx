@@ -2,6 +2,8 @@ import { ShieldCheck, Truck as TruckIcon, Navigation, Package, Car, Warehouse } 
 import TopHeader from "@/components/TopHeader";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import StatsSection from "@/components/StatsSection";
+import WhoWeAre from "@/components/WhoWeAre";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
@@ -29,6 +31,8 @@ const Index = () => (
     <TopHeader />
     <Navbar />
     <HeroSection />
+    <StatsSection />
+    <WhoWeAre />
     <AboutSection />
     <TeamSection />
     <ServicesSection />
