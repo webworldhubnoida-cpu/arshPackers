@@ -36,6 +36,7 @@ const Index = () => (
     <AboutSection />
     <TeamSection />
     <ServicesSection />
+    <WhyChooseUs />
 
     <AlternatingSection
       title="Professional Packing Services in Anuppur"
