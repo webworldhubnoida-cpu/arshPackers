@@ -11,7 +11,7 @@ const Gallery = () => (
       <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Our Gallery</h1>
       <p className="text-primary-foreground/80 max-w-2xl mx-auto">See our professional packing, moving, and logistics work in action.</p>
     </div>
-    <GallerySection />
+    <GallerySection disableAnimation />
     <Footer />
   </div>
 );

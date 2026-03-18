@@ -35,7 +35,7 @@ const Index = () => (
     <StatsSection />
     <WhoWeAre />
     <AboutSection />
-    <TeamSection />
+  
     <ServicesSection />
     <WhyChooseUs />
 
@@ -126,6 +126,8 @@ const Index = () => (
     <MovingTips />
     <FAQSection />
     <CTABanner />
+          <TeamSection />
+
     <GallerySection />
     <ContactSection />
     <Footer />

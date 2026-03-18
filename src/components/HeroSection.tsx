@@ -17,6 +17,7 @@ const HeroSection = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [imgIndex, setImgIndex] = useState(0);
   const [showQuote, setShowQuote] = useState(false);
+  const [selectedService, setSelectedService] = useState<string | undefined>();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -59,8 +60,13 @@ const HeroSection = () => {
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, cityIndex]);
 
+  const handleQuoteClick = (service?: string) => {
+    setSelectedService(service);
+    setShowQuote(true);
+  };
+
   return (
-    <section id="home" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-[90vh] flex items-center justify-center">
       <AnimatePresence mode="popLayout">
         <motion.img
           key={imgIndex}
@@ -91,7 +97,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight mb-6"
+          className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-primary-foreground leading-tight mb-6"
         >
           Trusted Packers and Movers in{" "}
           <span className="text-secondary">
@@ -118,8 +124,8 @@ const HeroSection = () => {
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => setShowQuote(true)}
-            className="bg-secondary text-secondary-foreground px-8 py-3.5 rounded-lg font-bold text-lg transition-all"
+            onClick={() => handleQuoteClick()}
+            className="bg-secondary text-secondary-foreground px-8 py-3 rounded-lg font-bold text-lg transition-all"
           >
             Get Free Quote
           </motion.button>
@@ -133,7 +139,7 @@ const HeroSection = () => {
           </motion.a>
         </motion.div>
       </div>
-      {showQuote && <QuoteForm onClose={() => setShowQuote(false)} />}
+      {showQuote && <QuoteForm onClose={() => setShowQuote(false)} selectedService={selectedService} />}
     </section>
   );
 };

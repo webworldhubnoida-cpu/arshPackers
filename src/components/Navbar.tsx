@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import QuoteForm from "./QuoteForm";
 
@@ -13,10 +13,23 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
+const services = [
+  "House Shifting",
+  "Office Relocation",
+  "Car Transport",
+  "Bike Transport",
+  "Packing & Unpacking",
+  "Warehouse & Storage",
+  "Loading & Unloading",
+  "Pet Relocation",
+];
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [showQuote, setShowQuote] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [selectedService, setSelectedService] = useState<string | undefined>();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -27,6 +40,12 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const handleQuoteClick = (service?: string) => {
+    setSelectedService(service);
+    setShowQuote(true);
+    setDropdownOpen(false);
+  };
+
   return (
     <>
       <nav 
@@ -34,13 +53,13 @@ const Navbar = () => {
           scrolled ? "bg-card/95 backdrop-blur-md shadow-md py-2" : "bg-card py-4"
         }`}
       >
-        <div className="container mx-auto flex items-center justify-between px-4">
+        <div className="container mx-auto flex items-center justify-between ">
           <Link to="/" className="flex items-center h-full hover:opacity-80 transition-opacity">
-            <img src="/gallery/logo-navbar.png" alt="Arsh Packers and Movers Logo" className="h-14 w-auto object-contain py-1" />
+            <img src="/gallery/logo-navbar.png" alt="Arsh Packers and Movers Logo" className="h-14 w-auto object-contain " />
           </Link>
 
           {/* Desktop */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((l) => (
               <Link
                 key={l.href}
@@ -55,14 +74,43 @@ const Navbar = () => {
                 }`} />
               </Link>
             ))}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setShowQuote(true)}
-              className="bg-secondary text-secondary-foreground px-6 py-2 rounded-md text-sm font-semibold shadow-sm hover:shadow-md transition-all"
-            >
-              Get Quote
-            </motion.button>
+            <div className="relative">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="bg-secondary text-secondary-foreground px-6 py-2 rounded-md text-sm font-semibold shadow-sm hover:shadow-md transition-all flex items-center gap-2"
+              >
+                Get Quote
+                <ChevronDown size={16} className={`transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+              </motion.button>
+              <AnimatePresence>
+                {dropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    className="absolute right-0 mt-2 w-56 bg-card rounded-md shadow-lg border border-border z-10"
+                  >
+                    <div className="py-1">
+                      {services.map((service) => (
+                        <a
+                          key={service}
+                          href="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleQuoteClick(service);
+                          }}
+                          className="block px-4 py-2 text-sm text-foreground hover:bg-muted hover:text-secondary"
+                        >
+                          {service}
+                        </a>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
 
           {/* Mobile toggle */}
@@ -101,7 +149,7 @@ const Navbar = () => {
                 <button
                   onClick={() => {
                     setOpen(false);
-                    setShowQuote(true);
+                    handleQuoteClick();
                   }}
                   className="w-full mt-2 bg-secondary text-secondary-foreground text-center px-4 py-3 rounded-md font-semibold text-lg shadow-sm"
                 >
@@ -112,7 +160,7 @@ const Navbar = () => {
           )}
         </AnimatePresence>
       </nav>
-      {showQuote && <QuoteForm onClose={() => setShowQuote(false)} />}
+      {showQuote && <QuoteForm onClose={() => setShowQuote(false)} selectedService={selectedService} />}
     </>
   );
 };

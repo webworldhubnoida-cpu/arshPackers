@@ -19,7 +19,7 @@ const images = [
   { src: teamImg, alt: "Professional moving team" },
 ];
 
-const GallerySection = () => (
+const GallerySection = ({ disableAnimation = false }: { disableAnimation?: boolean }) => (
   <section id="gallery" className="py-20 bg-muted/30 overflow-hidden">
     <div className="container mx-auto px-4 mb-12">
       <motion.h2
@@ -32,12 +32,12 @@ const GallerySection = () => (
       </motion.h2>
     </div>
 
-    <div className="relative flex overflow-x-hidden">
-      <div className="flex animate-marquee whitespace-nowrap py-4">
-        {[...images, ...images].map((img, i) => (
+    <div className={`relative flex ${!disableAnimation ? "overflow-x-hidden" : ""}`}>
+      <div className={`flex ${!disableAnimation ? "animate-marquee" : "flex-wrap justify-center"} whitespace-nowrap py-4`}>
+        {[...images, ...(disableAnimation ? [] : images)].map((img, i) => (
           <div
             key={i}
-            className="mx-4 w-64 md:w-80 flex-shrink-0 overflow-hidden rounded-xl shadow-md group"
+            className="mx-4 w-64 md:w-80 flex-shrink-0 overflow-hidden rounded-xl shadow-md group mb-8"
           >
             <img
               src={img.src}
@@ -49,21 +49,23 @@ const GallerySection = () => (
         ))}
       </div>
       
-      <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap py-4">
-        {[...images, ...images].map((img, i) => (
-          <div
-            key={i}
-            className="mx-4 w-64 md:w-80 flex-shrink-0 overflow-hidden rounded-xl shadow-md group"
-          >
-            <img
-              src={img.src}
-              alt={img.alt}
-              className="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500"
-              loading="lazy"
-            />
-          </div>
-        ))}
-      </div>
+      {!disableAnimation && (
+        <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap py-4">
+          {[...images, ...images].map((img, i) => (
+            <div
+              key={i}
+              className="mx-4 w-64 md:w-80 flex-shrink-0 overflow-hidden rounded-xl shadow-md group"
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 );

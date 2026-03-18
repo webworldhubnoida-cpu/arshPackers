@@ -149,29 +149,22 @@ const Footer = () => {
               Contact Us
             </h4>
 
-            <ul className="space-y-5 mb-6">
-              <li className="flex gap-3">
-                <MapPin className="text-secondary shrink-0" size={18} />
-                <span className="text-slate-400 text-sm">
-                  Shop No. 4, Kotma Road, Anuppur, Bijuri, MP 484224
+            <div className="space-y-5 mb-6 text-slate-400 text-sm">
+              <p className="flex items-start gap-3">
+                <MapPin size={24} className="text-secondary shrink-0 mt-1" />
+                <span>Shop No. 4, Ground Floor, Shri Nearby Ganesh Auto Parts, Ward No. 4, Kotma Road, Anuppur, Bijuri, Madhya Pradesh 484224</span>
+              </p>
+              <p className="flex items-center gap-3">
+                <Phone size={16} className="text-secondary" />
+                <span>
+                  <a href="tel:+919424364906" className="hover:text-secondary">+91 9424364906</a>, <a href="tel:+919329124527" className="hover:text-secondary">+91 9329124527</a>
                 </span>
-              </li>
-
-              <li className="flex gap-3">
-                <Phone className="text-secondary shrink-0" size={18} />
-                <div className="text-slate-400 text-sm">
-                  <a href="tel:+919424364906">+91 9424364906</a><br />
-                  <a href="tel:+919329124527">+91 9329124527</a>
-                </div>
-              </li>
-
-              <li className="flex gap-3">
-                <Mail className="text-secondary shrink-0" size={18} />
-                <a href="mailto:info@arshpackersandmovers.com" className="text-slate-400 text-sm break-all">
-                  info@arshpackersandmovers.com
-                </a>
-              </li>
-            </ul>
+              </p>
+              <p className="flex items-center gap-3">
+                <Mail size={16} className="text-secondary" />
+                <a href="mailto:info@arshpackersandmovers.com" className="hover:text-secondary break-all">info@arshpackersandmovers.com</a>
+              </p>
+            </div>
 
             {/* GOOGLE TRANSLATE */}
             <div className="pt-4 border-t border-white/10">

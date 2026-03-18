@@ -1,15 +1,16 @@
 import { motion } from "framer-motion";
 import { Package, Headphones, Clock, MapPin, type LucideIcon } from "lucide-react";
+import CountUp from "react-countup";
 import heroImg from "@/assets/hero-truck.jpg";
 import transportImg from "@/assets/transport-service.jpg";
 import serviceCarImg from "@/assets/service-car.jpg";
 import serviceLoadingImg from "@/assets/service-loading.jpg";
 
-const stats: { icon: LucideIcon; value: string; label: string; desc: string; color: "primary" | "secondary" }[] = [
-  { icon: Package, value: "5000+", label: "Successful Shifts", desc: "Safe packing & reliable transport for every move.", color: "primary" },
-  { icon: Headphones, value: "24/7", label: "Customer Support", desc: "Always here to assist you with smooth moving solutions.", color: "secondary" },
-  { icon: Clock, value: "8+", label: "Years of Experience", desc: "Trusted relocation services across India.", color: "secondary" },
-  { icon: MapPin, value: "50+", label: "Cities Covered", desc: "Delivering relocation services across urban & rural India.", color: "primary" },
+const stats: { icon: LucideIcon; value: number; suffix: string; label: string; desc: string; color: "primary" | "secondary" }[] = [
+  { icon: Package, value: 5000, suffix: "+", label: "Successful Shifts", desc: "Safe packing & reliable transport for every move.", color: "primary" },
+  { icon: Headphones, value: 24, suffix: "/7", label: "Customer Support", desc: "Always here to assist you with smooth moving solutions.", color: "secondary" },
+  { icon: Clock, value: 8, suffix: "+", label: "Years of Experience", desc: "Trusted relocation services across India.", color: "secondary" },
+  { icon: MapPin, value: 50, suffix: "+", label: "Cities Covered", desc: "Delivering relocation services across urban & rural India.", color: "primary" },
 ];
 
 const StatCard = ({ stat, delay }: { stat: typeof stats[0]; delay: number }) => (
@@ -23,7 +24,10 @@ const StatCard = ({ stat, delay }: { stat: typeof stats[0]; delay: number }) => 
     <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${stat.color === "primary" ? "bg-primary/10" : "bg-secondary/10"}`}>
       <stat.icon className={stat.color === "primary" ? "text-primary" : "text-secondary"} size={22} />
     </div>
-    <span className={`text-3xl md:text-4xl font-extrabold ${stat.color === "primary" ? "text-primary" : "text-secondary"}`}>{stat.value}</span>
+    <span className={`text-3xl md:text-4xl font-extrabold ${stat.color === "primary" ? "text-primary" : "text-secondary"}`}>
+      <CountUp end={stat.value} duration={2.5} enableScrollSpy scrollSpyOnce />
+      {stat.suffix}
+    </span>
     <p className="font-bold text-foreground mt-1">{stat.label}</p>
     <p className="text-muted-foreground text-xs mt-1">{stat.desc}</p>
   </motion.div>

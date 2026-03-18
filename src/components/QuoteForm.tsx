@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,21 +14,39 @@ import {
 
 interface QuoteFormProps {
   onClose: () => void;
+  selectedService?: string;
 }
 
-const QuoteForm = ({ onClose }: QuoteFormProps) => {
+const services = [
+  "House Shifting",
+  "Office Relocation",
+  "Car Transport",
+  "Bike Transport",
+  "Packing & Unpacking",
+  "Warehouse & Storage",
+  "Loading & Unloading",
+  "Pet Relocation",
+];
+
+const QuoteForm = ({ onClose, selectedService }: QuoteFormProps) => {
   const [form, setForm] = useState({
     name: "",
     phone: "",
-    service: "",
+    service: selectedService || "",
     origin: "",
     destination: "",
     message: "",
   });
 
+  useEffect(() => {
+    if (selectedService) {
+      setForm(f => ({ ...f, service: selectedService }));
+    }
+  }, [selectedService]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Quote Request from ${form.name}`);
+    const subject = encodeURIComponent(`Quote Request from ${form.name} for ${form.service}`);
     const body = encodeURIComponent(
       `Name: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nFrom: ${form.origin}\nTo: ${form.destination}\nMessage: ${form.message}`
     );
@@ -82,17 +100,13 @@ const QuoteForm = ({ onClose }: QuoteFormProps) => {
           <Select
             value={form.service}
             onValueChange={(val) => setForm({ ...form, service: val })}
+            required
           >
             <SelectTrigger className="transition-all duration-300 focus:ring-2 focus:ring-secondary">
               <SelectValue placeholder="Select Service" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="House Shifting">House Shifting</SelectItem>
-              <SelectItem value="Office Relocation">Office Relocation</SelectItem>
-              <SelectItem value="Car Transport">Car Transport</SelectItem>
-              <SelectItem value="Bike Transport">Bike Transport</SelectItem>
-              <SelectItem value="Packing & Unpacking">Packing & Unpacking</SelectItem>
-              <SelectItem value="Warehouse & Storage">Warehouse & Storage</SelectItem>
+              {services.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
             </SelectContent>
           </Select>
 
