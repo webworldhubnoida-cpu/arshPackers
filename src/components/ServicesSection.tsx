@@ -1,74 +1,104 @@
 import { motion } from "framer-motion";
-import {
-  Package, Home, Building2, Truck, PackageOpen, Warehouse,
-  Car, Bike, PawPrint,
-} from "lucide-react";
-
-import servicePackingImg from "@/assets/service-packing.jpg";
-import serviceHouseImg from "@/assets/service-house.jpg";
-import serviceOfficeImg from "@/assets/service-office.jpg";
-import serviceLoadingImg from "@/assets/service-loading.jpg";
-import serviceWarehouseImg from "@/assets/service-warehouse.jpg";
-import serviceCarImg from "@/assets/service-car.jpg";
-import serviceBikeImg from "@/assets/service-bike.jpg";
-import servicePetImg from "@/assets/service-pet.jpg";
-import transportImg from "@/assets/transport-service.jpg";
+import { fadeInUp, staggerContainer, hoverLift } from "@/lib/animations";
+import serviceHouse from "@/assets/service-house.jpg";
+import serviceOffice from "@/assets/service-office.jpg";
+import serviceCar from "@/assets/service-car.jpg";
+import serviceBike from "@/assets/service-bike.jpg";
+import servicePacking from "@/assets/service-packing.jpg";
+import serviceWarehouse from "@/assets/service-warehouse.jpg";
+import serviceLoading from "@/assets/service-loading.jpg";
+import servicePet from "@/assets/service-pet.jpg";
 
 const services = [
-  { icon: Package, title: "Packers and Movers", desc: "Complete packing and moving solutions with premium materials for safe relocation.", image: transportImg },
-  { icon: Home, title: "House Shifting", desc: "Hassle-free residential shifting with careful handling of all household goods.", image: serviceHouseImg },
-  { icon: Building2, title: "Office Relocation", desc: "Minimize downtime with our efficient office and commercial relocation services.", image: serviceOfficeImg },
-  { icon: Truck, title: "Loading & Unloading", desc: "Professional loading and unloading with trained manpower and modern equipment.", image: serviceLoadingImg },
-  { icon: PackageOpen, title: "Packing & Unpacking", desc: "Expert packing using bubble wrap, corrugated sheets, and sturdy cartons.", image: servicePackingImg },
-  { icon: Warehouse, title: "Warehouse & Storage", desc: "Secure short-term and long-term storage in our modern warehousing facilities.", image: serviceWarehouseImg },
-  { icon: Car, title: "Car Transport", desc: "Safe car transportation using enclosed carriers with full insurance coverage.", image: serviceCarImg },
-  { icon: Bike, title: "Bike Transport", desc: "Two-wheeler transport with specialized crating and secure fastening.", image: serviceBikeImg },
-  { icon: PawPrint, title: "Pet Transport", desc: "Comfortable and safe pet relocation with proper ventilation and care.", image: servicePetImg },
+  {
+    title: "House Shifting",
+    desc: "Expert handling of your household belongings with utmost care and safety.",
+    img: serviceHouse,
+  },
+  {
+    title: "Office Relocation",
+    desc: "Efficient moving services for businesses to minimize downtime and ensure safety.",
+    img: serviceOffice,
+  },
+  {
+    title: "Car Transport",
+    desc: "Secure transportation of your four-wheeler to any destination in India.",
+    img: serviceCar,
+  },
+  {
+    title: "Bike Transport",
+    desc: "Specialized crating and safe transit for your valuable two-wheelers.",
+    img: serviceBike,
+  },
+  {
+    title: "Packing & Unpacking",
+    desc: "High-quality materials and professional techniques for zero-damage packing.",
+    img: servicePacking,
+  },
+  {
+    title: "Warehouse & Storage",
+    desc: "Short and long-term storage solutions with 24/7 security and insurance.",
+    img: serviceWarehouse,
+  },
+  {
+    title: "Loading & Unloading",
+    desc: "Trained staff for systematic and damage-free handling of heavy items.",
+    img: serviceLoading,
+  },
+  {
+    title: "Pet Relocation",
+    desc: "Safe and comfortable travel arrangements for your furry family members.",
+    img: servicePet,
+  },
 ];
 
 const ServicesSection = () => (
-  <section id="services" className="section-padding section-alt">
+  <section id="services" className="section-padding">
     <div className="container mx-auto">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={fadeInUp}
+        initial="initial"
+        whileInView="whileInView"
         viewport={{ once: true }}
-        className="text-center mb-12"
+        className="text-center max-w-3xl mx-auto mb-16"
       >
-        <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-3">Our Services</h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
-          From packing your first box to delivering at your new doorstep — we handle everything.
+        <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-6">
+          Our Premium <span className="text-secondary">Services</span>
+        </h2>
+        <p className="text-muted-foreground text-lg">
+          Comprehensive relocation solutions tailored to your specific needs. We ensure a stress-free moving experience every time.
         </p>
       </motion.div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div 
+        variants={staggerContainer}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true, amount: 0.2 }}
+        className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
+      >
         {services.map((s, i) => (
           <motion.div
-            key={s.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
-            className="bg-card rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-lg hover:border-secondary/50 hover:-translate-y-1 transition-all duration-300 group"
+            key={i}
+            variants={fadeInUp}
+            {...hoverLift}
+            className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group"
           >
-            <div className="h-44 overflow-hidden">
+            <div className="h-48 overflow-hidden">
               <img
-                src={s.image}
+                src={s.img}
                 alt={s.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 loading="lazy"
               />
             </div>
             <div className="p-6">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-secondary/10 transition-colors">
-                <s.icon className="text-primary group-hover:text-secondary transition-colors" size={24} />
-              </div>
-              <h3 className="font-bold text-lg text-foreground mb-2">{s.title}</h3>
+              <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-secondary transition-colors">{s.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">{s.desc}</p>
             </div>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   </section>
 );

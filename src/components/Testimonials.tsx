@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
+import { fadeInUp } from "@/lib/animations";
 
 const reviews = [
   { name: "Rajesh Kumar", city: "Anuppur", text: "Excellent service! They packed everything so carefully. Not a single scratch on my furniture. Highly recommended for anyone shifting in MP.", rating: 5 },
@@ -7,65 +8,70 @@ const reviews = [
   { name: "Amit Patel", city: "Raipur", text: "Shifted my entire office from Kotma to Raipur. The team handled all equipment with care. Minimal downtime for my business. Thank you Arsh Packers!", rating: 5 },
   { name: "Sunita Devi", city: "Shahdol", text: "They transported my car safely from Bijuri to Shahdol. Very reliable service with proper insurance coverage. Will use again.", rating: 4 },
   { name: "Mohammad Faizan", city: "Korba", text: "Best packers and movers in the region. Affordable rates and honest people. They took care of my belongings like their own.", rating: 5 },
+  { name: "Vikas Singh", city: "Jabalpur", text: "I was worried about my fragile items, but they handled everything perfectly. The packing was top-notch. Truly professional service.", rating: 5 },
 ];
 
 const Testimonials = () => (
-  <section className="section-padding section-alt">
+  <section className="section-padding section-alt overflow-hidden">
     <div className="container mx-auto">
-      <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+      <motion.div
+        variants={fadeInUp}
+        initial="initial"
+        whileInView="whileInView"
         viewport={{ once: true }}
-        className="text-3xl md:text-4xl font-extrabold text-primary text-center mb-12"
+        className="text-center max-w-3xl mx-auto mb-16"
       >
-        What Our Customers Say
-      </motion.h2>
+        <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-6">
+          What Our Customers <span className="text-secondary">Say</span>
+        </h2>
+        <p className="text-muted-foreground text-lg">
+          We take pride in our happy customers. Here’s what they have to say about their experience with Arsh Packers and Movers.
+        </p>
+      </motion.div>
+    </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {reviews.slice(0, 3).map((r, i) => (
-          <motion.div
-            key={r.name}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="bg-card rounded-xl p-6 shadow-sm border border-border"
+    <div className="relative flex overflow-x-hidden group">
+      <div className="flex animate-marquee group-hover:[animation-play-state:paused] whitespace-nowrap py-4">
+        {[...reviews, ...reviews].map((r, i) => (
+          <div
+            key={i}
+            className="mx-4 w-[350px] flex-shrink-0 bg-card rounded-2xl p-8 shadow-md border border-border/50 flex flex-col justify-between h-[280px] whitespace-normal"
           >
-            <div className="flex gap-0.5 mb-3">
-              {Array.from({ length: r.rating }).map((_, j) => (
-                <Star key={j} className="text-secondary fill-secondary" size={16} />
-              ))}
-            </div>
-            <p className="text-muted-foreground text-sm mb-4 italic">"{r.text}"</p>
             <div>
-              <p className="font-bold text-foreground text-sm">{r.name}</p>
-              <p className="text-xs text-muted-foreground">{r.city}</p>
+              <div className="flex gap-0.5 mb-4">
+                {Array.from({ length: r.rating }).map((_, j) => (
+                  <Star key={j} className="text-secondary fill-secondary" size={18} />
+                ))}
+              </div>
+              <p className="text-muted-foreground mb-6 italic text-base leading-relaxed">"{r.text}"</p>
             </div>
-          </motion.div>
+            <div className="text-right">
+              <p className="font-bold text-foreground text-lg">{r.name}</p>
+              <p className="text-sm text-muted-foreground">{r.city}</p>
+            </div>
+          </div>
         ))}
       </div>
-
-      <div className="grid sm:grid-cols-2 gap-6 mt-6 max-w-2xl mx-auto">
-        {reviews.slice(3).map((r, i) => (
-          <motion.div
-            key={r.name}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="bg-card rounded-xl p-6 shadow-sm border border-border"
+      
+      <div className="absolute top-0 flex animate-marquee2 group-hover:[animation-play-state:paused] whitespace-nowrap py-4">
+        {[...reviews, ...reviews].map((r, i) => (
+          <div
+            key={i}
+            className="mx-4 w-[350px] flex-shrink-0 bg-card rounded-2xl p-8 shadow-md border border-border/50 flex flex-col justify-between h-[280px] whitespace-normal"
           >
-            <div className="flex gap-0.5 mb-3">
-              {Array.from({ length: r.rating }).map((_, j) => (
-                <Star key={j} className="text-secondary fill-secondary" size={16} />
-              ))}
-            </div>
-            <p className="text-muted-foreground text-sm mb-4 italic">"{r.text}"</p>
             <div>
-              <p className="font-bold text-foreground text-sm">{r.name}</p>
-              <p className="text-xs text-muted-foreground">{r.city}</p>
+              <div className="flex gap-0.5 mb-4">
+                {Array.from({ length: r.rating }).map((_, j) => (
+                  <Star key={j} className="text-secondary fill-secondary" size={18} />
+                ))}
+              </div>
+              <p className="text-muted-foreground mb-6 italic text-base leading-relaxed">"{r.text}"</p>
             </div>
-          </motion.div>
+            <div className="text-right">
+              <p className="font-bold text-foreground text-lg">{r.name}</p>
+              <p className="text-sm text-muted-foreground">{r.city}</p>
+            </div>
+          </div>
         ))}
       </div>
     </div>

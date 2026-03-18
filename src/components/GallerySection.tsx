@@ -20,26 +20,24 @@ const images = [
 ];
 
 const GallerySection = () => (
-  <section id="gallery" className="section-padding">
-    <div className="container mx-auto">
+  <section id="gallery" className="py-20 bg-muted/30 overflow-hidden">
+    <div className="container mx-auto px-4 mb-12">
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-3xl md:text-4xl font-extrabold text-primary text-center mb-12"
+        className="text-3xl md:text-4xl font-extrabold text-primary text-center"
       >
         Our Gallery
       </motion.h2>
+    </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {images.map((img, i) => (
-          <motion.div
+    <div className="relative flex overflow-x-hidden">
+      <div className="flex animate-marquee whitespace-nowrap py-4">
+        {[...images, ...images].map((img, i) => (
+          <div
             key={i}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
-            className="overflow-hidden rounded-lg group"
+            className="mx-4 w-64 md:w-80 flex-shrink-0 overflow-hidden rounded-xl shadow-md group"
           >
             <img
               src={img.src}
@@ -47,7 +45,23 @@ const GallerySection = () => (
               className="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
             />
-          </motion.div>
+          </div>
+        ))}
+      </div>
+      
+      <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap py-4">
+        {[...images, ...images].map((img, i) => (
+          <div
+            key={i}
+            className="mx-4 w-64 md:w-80 flex-shrink-0 overflow-hidden rounded-xl shadow-md group"
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              className="w-full h-48 md:h-56 object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
         ))}
       </div>
     </div>

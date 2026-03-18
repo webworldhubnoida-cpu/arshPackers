@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
 const ContactSection = () => {
-  const [form, setForm] = useState({ name: "", phone: "", service: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", service: "", origin: "", destination: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(`Quote Request from ${form.name}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nMessage: ${form.message}`
+      `Name: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nFrom: ${form.origin}\nTo: ${form.destination}\nMessage: ${form.message}`
     );
     window.location.href = `mailto:info@arshpackersandmovers.com?subject=${subject}&body=${body}`;
   };
@@ -65,17 +65,24 @@ const ContactSection = () => {
               </div>
             </div>
 
-            <div className="rounded-xl overflow-hidden shadow-lg">
+            <div className="rounded-xl overflow-hidden shadow-lg group relative">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3654.123!2d81.68!3d23.13!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDA3JzQ4LjAiTiA4McKwNDAnNDguMCJF!5e0!3m2!1sen!2sin!4v1"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.912!2d81.9692324!3d23.211672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3986336d97087b91:0xbc9cc2309d8330b7!2sArsh+Packers+%26+Movers!5e0!3m2!1sen!2sin!4v1710720000000!5m2!1sen!2sin"
                 width="100%"
-                height="250"
+                height="300"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Arsh Packers and Movers Location"
               />
+              <a 
+                href="https://www.google.com/maps/place/Arsh+Packers+%26+Movers/@23.211672,81.9718073,17z/data=!4m14!1m7!3m6!1s0x3986336d97087b91:0xbc9cc2309d8330b7!2sArsh+Packers+%26+Movers!8m2!3d23.211672!4d81.9718073!16s%2Fg%2F11y3ywxvxz!3m5!1s0x3986336d97087b91:0xbc9cc2309d8330b7!8m2!3d23.211672!4d81.9718073!16s%2Fg%2F11y3ywxvxz?entry=ttu&g_ep=EgoyMDI2MDMxNS4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute inset-0 bg-transparent cursor-pointer z-10"
+                aria-label="Open location in Google Maps"
+              ></a>
             </div>
           </motion.div>
 
@@ -102,6 +109,24 @@ const ContactSection = () => {
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <input
+                  type="text"
+                  placeholder="Origin Location"
+                  required
+                  value={form.origin}
+                  onChange={(e) => setForm({ ...form, origin: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+                <input
+                  type="text"
+                  placeholder="Destination Location"
+                  required
+                  value={form.destination}
+                  onChange={(e) => setForm({ ...form, destination: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
               <select
                 value={form.service}
                 onChange={(e) => setForm({ ...form, service: e.target.value })}

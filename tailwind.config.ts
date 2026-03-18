@@ -92,6 +92,14 @@ export default {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
+        marquee2: {
+          "0%": { transform: "translateX(100%)" },
+          "100%": { transform: "translateX(0%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -99,6 +107,8 @@ export default {
         "fade-up": "fade-up 0.6s ease-out forwards",
         "slide-left": "slide-left 0.6s ease-out forwards",
         "slide-right": "slide-right 0.6s ease-out forwards",
+        marquee: "marquee 40s linear infinite",
+        marquee2: "marquee2 40s linear infinite",
         "scroll-left": "scroll-left 20s linear infinite",
       },
     },

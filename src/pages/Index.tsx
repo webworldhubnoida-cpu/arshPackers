@@ -18,6 +18,7 @@ import CTABanner from "@/components/CTABanner";
 import GallerySection from "@/components/GallerySection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import FloatingButtons from "@/components/FloatingButtons";
 
 import packingImg from "@/assets/packing-service.jpg";
 import transportImg from "@/assets/transport-service.jpg";
@@ -128,6 +129,7 @@ const Index = () => (
     <GallerySection />
     <ContactSection />
     <Footer />
+    <FloatingButtons />
   </div>
 );
 
