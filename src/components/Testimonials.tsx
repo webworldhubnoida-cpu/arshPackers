@@ -45,9 +45,19 @@ const Testimonials = () => (
               </div>
               <p className="text-muted-foreground mb-6 italic text-base leading-relaxed">"{r.text}"</p>
             </div>
-            <div className="text-right">
-              <p className="font-bold text-foreground text-lg">{r.name}</p>
-              <p className="text-sm text-muted-foreground">{r.city}</p>
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-secondary/20 shrink-0 shadow-sm">
+                <img 
+                  src={`https://i.pravatar.cc/100?u=${encodeURIComponent(r.name)}`} 
+                  alt={r.name} 
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-foreground text-base leading-tight">{r.name}</p>
+                <p className="text-xs text-muted-foreground">{r.city}</p>
+              </div>
             </div>
           </div>
         ))}
@@ -67,9 +77,19 @@ const Testimonials = () => (
               </div>
               <p className="text-muted-foreground mb-6 italic text-base leading-relaxed">"{r.text}"</p>
             </div>
-            <div className="text-right">
-              <p className="font-bold text-foreground text-lg">{r.name}</p>
-              <p className="text-sm text-muted-foreground">{r.city}</p>
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-secondary/20 shrink-0 shadow-sm">
+                <img 
+                  src={`https://i.pravatar.cc/100?u=${encodeURIComponent(r.name)}`} 
+                  alt={r.name} 
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-foreground text-base leading-tight">{r.name}</p>
+                <p className="text-xs text-muted-foreground">{r.city}</p>
+              </div>
             </div>
           </div>
         ))}
